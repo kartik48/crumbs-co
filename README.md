@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crumbs & Co. Website
+
+A modern, responsive website for Crumbs & Co., a artisanal bakery based in Jodhpur, India.
+
+## Features
+
+- **Homepage** with auto-scrolling product carousel
+- **Product Categories** showcase (Cookies, Shortbreads, Crackers, Gluten-Free, Desserts, Cakes)
+- **Contact Page** with Google Maps integration
+- **About Section** highlighting the brand story
+- **Mobile-responsive** design
+- **WhatsApp & Instagram** integration for easy ordering
+
+## Tech Stack
+
+- **Next.js 14+** - React framework with App Router
+- **TypeScript** - Type-safe JavaScript
+- **Tailwind CSS** - Utility-first CSS framework
+- **Prisma** - Type-safe ORM for database
+- **PostgreSQL** - Database
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- PostgreSQL database (local or cloud)
+
+### Installation
+
+1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd crumbs-co
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables
+```bash
+cp .env.example .env
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env` and add your database URL:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/crumbs_co"
+```
 
-## Learn More
+4. Run database migrations
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+5. Start the development server
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) to view the website.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+crumbs-co/
+├── app/                    # Next.js App Router pages
+│   ├── contact/           # Contact page
+│   ├── generated/         # Prisma generated client
+│   └── page.tsx           # Homepage
+├── lib/                   # Utility functions
+│   └── prisma.ts         # Prisma client
+├── prisma/               # Database schema
+│   └── schema.prisma     # Prisma schema
+├── public/               # Static assets
+│   ├── homepage/         # Featured homepage images
+│   ├── logo/            # Company logo
+│   ├── products/        # Product category images
+│   └── images/          # General images
+└── README.md
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npx prisma studio` - Open Prisma Studio (database GUI)
+- `npx prisma migrate dev` - Create and apply migrations
+
+## Database Schema
+
+The project includes models for:
+- **Products** - Bakery items with images, categories, pricing
+- **Categories** - Product categories
+- **Locations** - Store locations and pop-up venues
+- **Orders** - Order management (hidden for now)
+- **Admin** - Admin authentication
+
+## Deployment
+
+### Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import project to [Vercel](https://vercel.com)
+3. Add environment variables in Vercel dashboard
+4. Deploy!
+
+### Database Hosting
+
+Recommended database providers:
+- [Vercel Postgres](https://vercel.com/storage/postgres)
+- [Supabase](https://supabase.com)
+- [Neon](https://neon.tech)
+- [Railway](https://railway.app)
+
+## Contact Information
+
+**Crumbs & Co.**
+- Phone: +91 91161 49993
+- WhatsApp: [Message Us](https://wa.me/919116149993)
+- Instagram: [@crumbsandco](https://instagram.com/crumbsandco)
+- Location: D 82, Shankar Nagar, Near Pal Road, Jodhpur
+
+## License
+
+Private - All rights reserved by Crumbs & Co.
